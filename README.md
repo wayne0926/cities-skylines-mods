@@ -2,17 +2,17 @@
 
 For the first game, 1.21.
 
-**Quay Walk Fix** – people stop walking for miles along quays. No Harmony needed.
+**[Quay Walk Fix](https://steamcommunity.com/sharedfiles/filedetails/?id=3862548086)** – people stop walking for miles along quays. No Harmony needed.
 
-**Track Cant** – train and monorail tracks lean into curves.
+**[Track Cant](https://steamcommunity.com/sharedfiles/filedetails/?id=3862548282)** – train and monorail tracks lean into curves.
 
 ![](images/track-cant.png)
 
-**Tunnel View** – see the inside of tunnels when the camera follows a vehicle.
+**[Tunnel View](https://steamcommunity.com/sharedfiles/filedetails/?id=3862548341)** – see the inside of tunnels when the camera follows a vehicle.
 
 ![](images/tunnel-view.png)
 
-**HDR Output** – real HDR on Mac displays, plus a cinema camera.
+**[HDR Output](https://steamcommunity.com/sharedfiles/filedetails/?id=3862548405)** – real HDR on Mac displays, plus a cinema camera.
 
 ![](images/hdr-output.png)
 
