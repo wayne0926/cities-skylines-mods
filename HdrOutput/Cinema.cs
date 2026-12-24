@@ -396,9 +396,11 @@ namespace HdrOutput
                     Size();
                 }
                 V[id].GetSmoothPosition(id, out p, out r);
-                bool rev = (V[id].m_flags & Vehicle.Flags.Reversed) != 0,
-                    inv = (V[id].m_flags & Vehicle.Flags.Inverted) != 0;
-                if (rev != inv)
+                bool rev = (V[id].m_flags & Vehicle.Flags.Reversed) != 0;
+                // the game turns inverted cars around the world axis, which mirrors roll and pitch. Undo that.
+                if ((V[id].m_flags & Vehicle.Flags.Inverted) != 0)
+                    r = Quaternion.AngleAxis(180, Vector3.up) * r;
+                if (rev)
                     r *= Quaternion.Euler(0, 180, 0);
                 ushort tail = rev ? V[id].GetFirstVehicle(id) : V[id].GetLastVehicle(id);
                 var mid = Vector3.up * tall * .5f;
@@ -1197,7 +1199,7 @@ namespace HdrOutput
             lookPitch = Mathf.Lerp(lookPitch, lookPitchT, Ease(dt, .14f));
             bank = Mathf.Lerp(bank, Mathf.Clamp(-dirV * sp * .004f, -1.6f, 1.6f), Ease(dt, .5f));
             // lean with the train
-            lean = Mathf.SmoothDamp(lean, Lean(q), ref leanV, .3f, 1e4f, dt);
+            lean = Mathf.SmoothDamp(lean, Lean(q), ref leanV, .15f, 1e4f, dt);
             bank *= 1 - Mathf.Clamp01(Mathf.Abs(lean));
             var tip = Quaternion.AngleAxis(lean, Quaternion.Euler(slope, dir, 0) * Vector3.forward);
             underFor = Under() != below ? underFor + dt : 0;
